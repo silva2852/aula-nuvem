@@ -1,10 +1,46 @@
 <!DOCTYPE html>
-<html>
+<html lang= "en">
 <head>
-    <title>Aula nuvem</title>
+    <meta name="viewport" content="width-device-width, initial-scale=1.0">
+    <title>Usuários Cadastrados</title>
 </head>
 <body>
-    <h1>Meu site está na NUVEM</h1>
-    <p>Computação em Nuvem é incrivel!</p>
+    <h1>Lista de Usuários</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Foto</th>
+            </tr>
+        </thead>
+        <tbody id="tabelaUsuarios"></tbody>
+        </table>
+
+    <script>
+        async function carregarUsuarios() {
+            const resposta = await fetch("/usuarios");
+            const usuarios = await resposta.json();
+
+            const tabela = document.getElementById("tabelaUsuarios");
+            tabela.innerHTML = "";
+
+            usuarios.forEach(usuario => {
+                tabela.innerHTML += `
+                <tr>
+               <td>${usuario.id}</td>
+               <td>${usuario.nome}</td>
+               <td>${usuario.email}</td>
+               <td>
+               ${usuario.foto ? `<img src="/uploads/${usuario.foto}"
+               width="60">` : "Sem foto"}
+               </td>
+               </tr>
+               `;
+            });
+        }
+    </script>
 </body>
 </html>
